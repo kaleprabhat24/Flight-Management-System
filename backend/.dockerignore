@@ -1,0 +1,50 @@
+# Build artifacts
+target/
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Maven
+.m2/
+
+# Node (if any frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Documentation
+*.md
+docs/
+README.md
+HELP.md
+
+# OS
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+
+# Test coverage
+coverage/
+*.lcov
+
+# Development
+.devcontainer/
+docker-compose.dev.yml
