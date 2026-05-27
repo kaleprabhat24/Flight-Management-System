@@ -1,132 +1,256 @@
-# Flight Management System
+# ✈️ Flight Management System
 
-A complete flight management application with React frontend and Java/Spring Boot backend.
+A full-stack **Flight Management System** built using **React + Vite** for the frontend and **Java Spring Boot** for the backend.
+This project provides a modern UI for managing flights along with powerful REST APIs for backend operations.
 
-## Project Structure
+---
 
-```
+# 🚀 Features
+
+## Frontend Features
+
+* ⚛️ Built with **React 19 + Vite**
+* 🎨 Responsive UI using **Bootstrap 5**
+* 🔍 Search flights by:
+
+  * Carrier
+  * Route
+  * Price Range
+* ➕ Add new flights
+* ❌ Delete existing flights
+* 💰 Indian Rupee (₹) currency support
+* ⚡ Fast and optimized frontend build
+* 🐳 Docker support included
+
+## Backend Features
+
+* ☕ Java + Spring Boot REST API
+* 🗄️ MySQL database integration
+* 📦 Layered architecture:
+
+  * Controller
+  * Service
+  * Repository
+  * Entity
+* 🔄 CRUD operations for flights
+* 🌐 RESTful API endpoints
+* 🧪 Maven build support
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+| Technology | Version |
+| ---------- | ------- |
+| React      | 19      |
+| Vite       | 8       |
+| Bootstrap  | 5       |
+| Axios      | Latest  |
+| ESLint     | Latest  |
+
+## Backend
+
+| Technology  | Version |
+| ----------- | ------- |
+| Java        | 21      |
+| Spring Boot | 3.x     |
+| Maven       | Latest  |
+| MySQL       | 8+      |
+
+---
+
+# 📂 Project Structure
+
+```bash
 Flight-management-System/
-├── frontend/          # React + Vite frontend application
-│   ├── src/
+│
+├── frontend/
 │   ├── public/
+│   ├── src/
 │   ├── package.json
-│   └── vite.config.js
-└── backend/           # Java Spring Boot backend
-    ├── src/
-    ├── pom.xml
-    └── ...
+│   ├── vite.config.js
+│   └── Dockerfile
+│
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   ├── mvnw
+│   └── Dockerfile
+│
+└── README.md
 ```
 
-## Frontend Setup
+---
 
-Navigate to the frontend folder and install dependencies:
+# ⚙️ Frontend Setup
+
+## 1️⃣ Navigate to frontend
 
 ```bash
 cd frontend
-npm install
-npm run dev      # Development server on http://localhost:5174
-npm run build    # Production build
-npm run lint     # Code quality check
 ```
 
-### Features
-- React 19 with Vite
-- Bootstrap 5 responsive UI
-- Flight search, add, and delete functionality
-- Rupees currency support (₹)
-- Docker support included
+## 2️⃣ Install dependencies
 
-## Backend Setup
+```bash
+npm install
+```
 
-Navigate to the backend folder:
+## 3️⃣ Start development server
+
+```bash
+npm run dev
+```
+
+Frontend will run at:
+
+```bash
+http://localhost:5174
+```
+
+---
+
+# ⚙️ Backend Setup
+
+## 1️⃣ Navigate to backend
 
 ```bash
 cd backend
-# Build and run the Spring Boot application
-mvn spring-boot:run
 ```
 
-The backend API runs on `http://localhost:8080`
+## 2️⃣ Run Spring Boot application
 
-## Docker Deployment
+### Windows
 
-### Frontend with Docker
 ```bash
-cd frontend
-docker build -t flight-frontend:latest .
-docker run -p 3000:3000 flight-frontend:latest
+mvnw spring-boot:run
 ```
 
-Or using docker-compose:
+### Linux / Mac
+
 ```bash
-cd frontend
-docker-compose up --build
+./mvnw spring-boot:run
 ```
 
-## API Integration
+Backend API will run at:
 
-The frontend communicates with the backend API at:
+```bash
+http://localhost:8080
 ```
+
+---
+
+# 🔗 API Endpoints
+
+Base URL:
+
+```bash
 http://localhost:8080/flight
 ```
 
-Endpoints:
-- `GET /flight` - Get all flights
-- `GET /flight/carrier/{carrier}` - Search by carrier
-- `GET /flight/route/{source}/{destination}` - Search by route
-- `GET /flight/price/{minPrice}/{maxPrice}` - Search by price range
-- `POST /flight` - Add new flight
-- `DELETE /flight/{code}` - Delete flight
+| Method | Endpoint                               | Description                   |
+| ------ | -------------------------------------- | ----------------------------- |
+| GET    | `/flight`                              | Get all flights               |
+| GET    | `/flight/carrier/{carrier}`            | Search flights by carrier     |
+| GET    | `/flight/route/{source}/{destination}` | Search flights by route       |
+| GET    | `/flight/price/{minPrice}/{maxPrice}`  | Search flights by price range |
+| POST   | `/flight`                              | Add a new flight              |
+| DELETE | `/flight/{code}`                       | Delete a flight               |
 
-## Technologies Used
+---
 
-### Frontend
-- React 19.2.6
-- Vite 8.0.14
-- Bootstrap 5.3.0
-- Axios 1.16.1
-- ESLint
+# 🐳 Docker Support
 
-### Backend
-- Java
-- Spring Boot
-- MySQL
-
-## Development
+## Frontend Docker Build
 
 ```bash
-# Frontend development
 cd frontend
-npm run dev
 
-# Backend development
-cd backend
-mvn spring-boot:run
+docker build -t flight-frontend .
+
+docker run -p 3000:3000 flight-frontend
 ```
 
-## Build for Production
+---
 
-### Frontend
+## Backend Docker Build
+
 ```bash
-cd frontend
+cd backend
+
+docker build -t flight-backend .
+
+docker run -p 8080:8080 flight-backend
+```
+
+---
+
+# 🧪 Development Commands
+
+## Frontend
+
+```bash
+npm run dev
 npm run build
+npm run lint
 npm run preview
 ```
 
-### Backend
+## Backend
+
 ```bash
-cd backend
-mvn clean package
-java -jar target/flight-service-1.0.0.jar
+mvnw spring-boot:run
+mvnw clean package
 ```
 
-## Contributing
+---
+
+# 📸 Application Modules
+
+* Flight Listing
+* Flight Search
+* Route Filtering
+* Carrier Filtering
+* Price Range Filtering
+* Flight Creation
+* Flight Deletion
+
+---
+
+# 🌟 Highlights
+
+✅ Full Stack Application
+✅ REST API Integration
+✅ Modern Responsive UI
+✅ Docker Ready
+✅ Clean Project Structure
+✅ Beginner Friendly
+✅ Production Build Support
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+## Steps to contribute:
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+2. Create a new feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
 
-## License
+---
 
-This project is open source and available under the MIT License.
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+# 👨‍💻 Author
+
+Developed as a full-stack flight management project using React and Spring Boot.
